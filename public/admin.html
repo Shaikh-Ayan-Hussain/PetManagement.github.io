@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>Admin Panel - PetCare Pro</title>
+</head>
+<body onload="loadAdminDashboard()"> 
+    <nav class="admin-nav">
+        <div class="logo">🛠️ Admin Master Control</div>
+        <div class="nav-links">
+            <a href="welcome.html">⬅ Back To Home</a>
+            <a href="Order_Admin.html">📦 View Orders</a>
+            <button onclick="logout()" class="btn-yellow">Logout</button>
+        </div>
+    </nav>
+
+    <div class="main-container">
+    
+        <!-- Add Pet Form -->
+        <div class="admin-form-card">
+            <h3>➕ Add New Pet to Marketplace</h3>
+            <form id="addPetForm" onsubmit="addPet(event)">
+                <input type="text" id="pName" placeholder="Pet Name (e.g. Buddy)" required>
+                <input type="text" id="pSpecies" placeholder="Species (e.g. Dog)" required>
+                <input type="text" id="pBreed" placeholder="Breed (e.g. Husky)" required>
+                <input type="number" id="pPrice" placeholder="Price in Rs." required>
+                
+                <select id="pVax">
+                    <option value="completed">Vaccinated</option>
+                    <option value="due">Not Vaccinated</option>
+                    <option value="pending">Pending</option>
+                </select>
+                
+                <div></div>
+                
+                <!-- Image Upload Section -->
+                <div class="image-upload-section">
+                    <label>📷 Upload Pet Image:</label>
+                    <input type="file" id="pImage" accept="image/*" onchange="previewPetImage(event)" required>
+                    
+                    <!-- Image Preview -->
+                    <div id="imagePreview" style="display: none;">
+                        <img id="previewImg" alt="Preview">
+                        <p id="imageName"></p>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-yellow">✅ Add Pet Now</button>
+            </form>
+        </div>
+
+        <!-- Pet Inventory Table -->
+        <div class="header-flex">
+            <div>
+                <h2 style="color:#1a1a1a; font-family:'Fredoka', cursive;">Pet Inventory Management</h2>
+                <p style="color:#666;">Total pets available for adoption</p>
+            </div>
+        </div>
+        
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pet ID</th>
+                        <th>Pet Name</th>
+                        <th>Species</th>
+                        <th>Breed</th>
+                        <th>Price (Rs.)</th>
+                        <th>Vaccination Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="adminPetTable">
+                    <tr>
+                        <td colspan="7" style="text-align:center; color:#999;">Loading inventory...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Edit Pet Modal -->
+    <div id="editModal" class="modal-overlay" onclick="closeEditModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeEditModal()">✕</button>
+            
+            <div class="admin-form-card" style="margin: 0; box-shadow: none; border: none;">
+                <h3>✏️ Edit Pet Details</h3>
+                <form id="editPetForm" onsubmit="updatePet(event)">
+                    <input type="hidden" id="editPetId">
+                    
+                    <input type="text" id="editPetName" placeholder="Pet Name" required>
+                    <input type="text" id="editPetSpecies" placeholder="Species" required>
+                    <input type="text" id="editPetBreed" placeholder="Breed" required>
+                    <input type="number" id="editPetPrice" placeholder="Price in Rs." required>
+                    
+                    <select id="editPetVax">
+                        <option value="completed">Vaccinated</option>
+                        <option value="due">Not Vaccinated</option>
+                        <option value="pending">Pending</option>
+                    </select>
+                    
+                    <div></div>
+                    
+                    <button type="submit" class="btn-yellow">💾 Update Pet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auth Check
+        const user = JSON.parse(localStorage.getItem('petUser'));
+        if(!user || user.role !== 'admin') {
+            alert("⚠️ Unauthorized! Admin access only.");
+            window.location.href = 'login.html';
+        }
+    </script>
+    <script src="./js/script.js"></script>
+</body>
+</html>

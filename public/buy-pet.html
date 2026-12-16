@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Buy Pet - PetCare Pro</title>
+</head>
+<body onload="loadPetDetail()">
+    <nav>
+        <div class="logo">🐾 Complete Your Order</div>
+        <div class="nav-links">
+            <a href="welcome.html" style="color:white;">← Back to Store</a>
+        </div>
+    </nav>
+    
+    <div class="form-wrapper">
+        <div class="form-card">
+            <h2 id="pName">Pet Details</h2>
+            <p id="pPrice" style="color:var(--teal); font-weight:bold; font-size:20px; margin-bottom:20px;"></p>
+            
+            <form onsubmit="placeOrder(event)">
+                <input type="hidden" id="buyPetId">
+                
+                <input type="text" id="custName" placeholder="Your Full Name" required>
+                
+                <textarea id="address" placeholder="Your Delivery Address" rows="4" required></textarea>
+                
+                <button type="submit" class="btn-yellow" style="width:100%">
+                    🛒 Place Order Now
+                </button>
+            </form>
+            
+            <p style="text-align:center; font-size:12px; color:#666; margin-top:15px;">
+                Your order will be processed within 24-48 hours
+            </p>
+        </div>
+    </div>
+    
+    <script src="./js/script.js"></script>
+</body>
+</html>

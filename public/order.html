@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>My Orders - PetCare Pro</title>
+</head>
+<body onload="loadCustomerOrders()">
+    <nav>
+        <div class="logo">📦 My Pet Orders</div>
+        <div class="nav-links">
+            <a href="welcome.html" style="color:white; margin-right:15px;">← Back to Market</a>
+            <button onclick="logout()" class="btn-yellow" style="padding:8px 20px;">Logout</button>
+        </div>
+    </nav>
+    
+    <div class="main-container">
+        <div class="header-flex">
+            <h2 style="color:var(--teal); font-family:'Fredoka', cursive;">Your Order History</h2>
+        </div>
+        
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Pet Name</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="orderTableBody">
+                    <tr>
+                        <td colspan="5" style="text-align:center; color:#999;">Loading orders...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <script src="./js/script.js"></script>
+</body>
+</html>

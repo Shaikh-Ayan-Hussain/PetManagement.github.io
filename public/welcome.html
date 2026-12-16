@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Customer Dashboard - PetCare Pro</title>
+</head>
+<body onload="loadPetCards()">
+    <nav>
+        <div class="logo">🐾 PetCare Store</div>
+        <div class="nav-links">
+            <span id="welcomeName" style="color:white; margin-right:15px;"></span>
+            <a href="order.html" style="color:white; margin-right:15px;">My Orders</a>
+            <button onclick="admin();" class="btn-yellow" style="padding:8px 20px;"><a style="text-decoration: none; color: #005f6b; font-weight: 600;" href="admin.html">Admin Dashboard</a></button>
+            <button onclick="logout()" class="btn-yellow" style="padding:8px 20px;">Logout</button>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <h2 style="color:var(--teal); font-family:'Fredoka', cursive;">Welcome to our Pet Marketplace</h2>
+        <p style="color:#666; margin-bottom:20px;">Adopt a friend today! Click on 'Buy Now' to place an order.</p>
+        
+        <div id="petGrid" class="pet-grid">
+            <p style="text-align:center; color:#999;">Loading Pets...</p>
+        </div>
+    </div>
+
+    <script src="./js/script.js"></script>
+    <script>
+       
+    window.onload = loadPetCards; 
+
+        // Welcome message display
+        const user = JSON.parse(localStorage.getItem('petUser'));
+        if(user) {
+            document.getElementById('welcomeName').innerText = `Hi, ${user.name}`;
+        } else {
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

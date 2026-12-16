@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Sign Up - PetCare Pro</title>
+</head>
+<body>
+   <div class="form-wrapper">
+    <div class="form-card">
+        <h2>Create Account</h2>
+        <form onsubmit="signupUser(event)">
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="email" id="email" placeholder="Email Address" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <select id="role" required>
+    <option value="customer">Customer</option>
+    <option value="admin">Admin</option>
+</select>
+
+    <button type="submit" class="btn-yellow" style="width:100%">Register Now</button>
+</form>
+        <p style="text-align:center; font-size:13px; margin-top:15px;">
+            Already have an account? 
+            <a href="login.html" style="color:var(--teal); font-weight:600;">Login</a>
+        </p>
+    </div>
+</div>
+    <script src="./js/script.js"></script>
+</body>
+</html>

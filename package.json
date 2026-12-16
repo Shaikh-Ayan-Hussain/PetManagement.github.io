@@ -1,0 +1,26 @@
+{
+  "name": "pet-care-pro",
+  "version": "1.0.0",
+  "description": "Pet Care Management System - Buy and manage pets online",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "pet",
+    "care",
+    "management",
+    "ecommerce"
+  ],
+  "author": "Your Name",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.22.1",
+    "mysql2": "^3.16.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

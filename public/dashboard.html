@@ -1,0 +1,32 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="style.css">
+        <title>Customer Dashboard</title>
+    </head>
+    <body onload="loadPetCards()"> <nav>
+            <div class="logo">🐾 PetCare Store</div>
+            <div class="nav-links">
+                <span id="welcomeName" style="color:white; margin-right:15px;"></span>
+                <button onclick="logout()" class="btn-yellow" style="padding:5px 15px;">Logout</button>
+            </div>
+        </nav>
+
+        <div class="main-container">
+            <h2 style="color:var(--teal)">Welcome to our Pet Marketplace</h2>
+            <p>Adopt a friend today! Click on 'Buy Now' to place an order.</p>
+            
+            <div id="petGrid" class="pet-grid">
+                <p>Loading Pets...</p>
+            </div>
+        </div>
+
+        <script src="./js/script.js"></script>
+        <script>
+            // Welcome message set karne ke liye
+            const user = JSON.parse(localStorage.getItem('petUser'));
+            if(user) document.getElementById('welcomeName').innerText = `Hi, ${user.name}`;
+        </script>
+    </body>
+    </html>

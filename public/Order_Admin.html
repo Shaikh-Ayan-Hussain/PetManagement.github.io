@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Order Management - Admin</title>
+</head>
+<body onload="loadAllOrders()">
+    <nav class="admin-nav">
+        <div class="logo">📦 Order Management</div>
+        <div class="nav-links">
+            <a href="admin.html" style="color:white; margin-right:15px;">← Back to Dashboard</a>
+            <button onclick="logout()" class="btn-yellow">Logout</button>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="header-flex">
+            <h2 style="color:#1a1a1a; font-family:'Fredoka', cursive;">All Customer Orders</h2>
+        </div>
+        
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Pet Name</th>
+                        <th>Price</th>
+                        <th>Address</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="adminOrderTable">
+                    <tr>
+                        <td colspan="7" style="text-align:center; color:#999;">Loading orders...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <script src="./js/script.js"></script>
+</body>
+</html>
